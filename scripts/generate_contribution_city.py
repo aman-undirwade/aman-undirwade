@@ -7,6 +7,7 @@ import os
 import sys
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "aman-undirwade")
@@ -15,10 +16,10 @@ API = "https://api.github.com/graphql"
 OUTPUT = Path("assets/city.svg")
 
 QUERY = """
-query($login: String!) {
+query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
     login
-    contributionsCollection {
+    contributionsCollection(from: $from, to: $to) {
       contributionCalendar {
         totalContributions
         weeks {
@@ -51,10 +52,23 @@ LEVELS = {
 }
 
 
-def fetch_calendar():
+def fetch_calendar(year):
     if not TOKEN:
         raise RuntimeError("GITHUB_TOKEN is missing")
-    body = json.dumps({"query": QUERY, "variables": {"login": USERNAME}}).encode()
+
+    now = datetime.now(timezone.utc)
+    start = datetime(year, 1, 1, tzinfo=timezone.utc)
+    end = (
+        now
+        if year == now.year
+        else datetime(year + 1, 1, 1, tzinfo=timezone.utc) - timedelta(seconds=1)
+    )
+    variables = {
+        "login": USERNAME,
+        "from": start.isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "to": end.isoformat(timespec="seconds").replace("+00:00", "Z"),
+    }
+    body = json.dumps({"query": QUERY, "variables": variables}).encode()
     request = urllib.request.Request(
         API,
         data=body,
@@ -84,9 +98,8 @@ def fetch_calendar():
         raise RuntimeError(f"GitHub user @{USERNAME} was not found")
     calendar = user["contributionsCollection"]["contributionCalendar"]
     if not calendar.get("weeks"):
-        raise RuntimeError("GitHub returned an empty calendar; keeping the previous SVG")
+        raise RuntimeError(f"GitHub returned an empty contribution calendar for {year}")
     return calendar
-
 
 def scale_count(value):
     if value >= 1_000_000:
@@ -208,7 +221,7 @@ def render_day(week_index, day_index, day, max_count):
     parts.append('</g>')
     return "".join(parts)
 
-def build_svg(calendar):
+def build_svg(calendar, year):
     weeks = calendar["weeks"]
     days = [
         (week_index, day_index, day)
@@ -231,8 +244,8 @@ def build_svg(calendar):
 
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="428" viewBox="0 72 1200 428" role="img" aria-labelledby="title description">
-  <title id="title">{username} — Live GitHub Contribution City</title>
-  <desc id="description">An animated isometric contribution skyline in charcoal, electric lime and violet, visualizing GitHub contributions.</desc>
+  <title id="title">{username} — {year} GitHub Contribution City</title>
+  <desc id="description">An animated isometric contribution skyline for {year}, generated from GitHub contribution activity.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0C1018"/><stop offset=".62" stop-color="#090B10"/><stop offset="1" stop-color="#131222"/></linearGradient>
     <radialGradient id="limeGlow"><stop offset="0" stop-color="#B6FF4A" stop-opacity=".16"/><stop offset="1" stop-color="#B6FF4A" stop-opacity="0"/></radialGradient>
@@ -261,29 +274,77 @@ def build_svg(calendar):
   <path d="M40 90H1160M40 452H1160" stroke="#343947" stroke-width="1" opacity=".75"/>
   <path d="M44 72V478M1156 72V478" stroke="#343947" stroke-dasharray="2 8" opacity=".75"/>
   <text x="56" y="113" fill="#F4F5F7" font-family="Arial,Helvetica,sans-serif" font-size="37" font-weight="800" letter-spacing="-1.2">CONTRIBUTION</text>
+  <text x="1144" y="113" text-anchor="end" fill="#858B9A" font-family="monospace" font-size="11" letter-spacing="1.4">{year}</text>
   <text x="56" y="163" fill="#B6FF4A" font-family="Arial,Helvetica,sans-serif" font-size="54" font-weight="800" letter-spacing="-2">CITY.</text>
   <text x="58" y="229" fill="#F4F5F7" font-family="Arial,Helvetica,sans-serif" font-size="48" font-weight="800">{scale_count(total)}</text>
-  <text x="60" y="254" fill="#A7ADBA" font-family="monospace" font-size="11" letter-spacing="1.7">CONTRIBUTIONS</text>
+  <text x="60" y="254" fill="#A7ADBA" font-family="monospace" font-size="13" letter-spacing="1.5">CONTRIBUTIONS</text>
   <path d="M58 278H288" stroke="#343947"/>
-  <text x="58" y="311" fill="#B6FF4A" font-family="monospace" font-size="12" font-weight="700" letter-spacing="1.3">{active_days:,} ACTIVE DAYS</text>
-  <text x="58" y="339" fill="#8E76FF" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.1">PEAK DAY  /  {peak_day:,} CONTRIBUTIONS</text>
+  <text x="58" y="311" fill="#B6FF4A" font-family="monospace" font-size="14" font-weight="700" letter-spacing="1.2">{active_days:,} ACTIVE DAYS</text>
+  <text x="58" y="339" fill="#8E76FF" font-family="monospace" font-size="12.5" font-weight="700" letter-spacing="1.0">PEAK DAY  /  {peak_day:,} CONTRIBUTIONS</text>
   <g transform="translate(-158 -61) scale(1.20)">
     {cells}
   </g>
   <path class="scanline" d="M405 190H1135" stroke="url(#scan)" stroke-width="1.2" opacity=".35"/>
   <circle class="pulse" cx="1038" cy="234" r="4" fill="#B6FF4A"/>
-  <text x="56" y="474" fill="#B6FF4A" font-family="monospace" font-size="11" letter-spacing="1.5">@{username}</text>
+  <text x="56" y="474" fill="#B6FF4A" font-family="monospace" font-size="13" letter-spacing="1.3">@{username}</text>
 </svg>
 '''
 
 
-def main():
-    calendar = fetch_calendar()
-    svg = build_svg(calendar)
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(svg, encoding="utf-8")
-    print(f"Updated @{USERNAME}: {calendar['totalContributions']} contributions")
+def update_readme_year_selector(years, cache_version):
+    readme_path = Path("README.md")
+    content = readme_path.read_text(encoding="utf-8")
+    start_marker = "<!-- contribution-city-years:start -->"
+    end_marker = "<!-- contribution-city-years:end -->"
+    if start_marker not in content or end_marker not in content:
+        raise RuntimeError("README contribution-city-years markers are missing")
 
+    blocks = []
+    for index, year in enumerate(years):
+        is_current = index == 0
+        label = f"{year} · Current year" if is_current else str(year)
+        open_attribute = " open" if is_current else ""
+        image_url = (
+            f"https://raw.githubusercontent.com/{USERNAME}/{USERNAME}/main/"
+            f"assets/city-{year}.svg?v={cache_version}"
+        )
+        blocks.append(
+            f'<details{open_attribute}>\n'
+            f'  <summary><strong>{label}</strong></summary>\n'
+            f'  <br />\n'
+            f'  <div align="center">\n'
+            f'    <img src="{image_url}" alt="{html.escape(USERNAME)} {year} GitHub contribution city" width="100%" />\n'
+            f'  </div>\n'
+            f'</details>'
+        )
+
+    replacement = (
+        start_marker + "\n" +
+        "\n\n".join(blocks) + "\n" +
+        end_marker
+    )
+    start = content.index(start_marker)
+    end = content.index(end_marker, start) + len(end_marker)
+    readme_path.write_text(content[:start] + replacement + content[end:], encoding="utf-8")
+
+
+def main():
+    today = datetime.now(timezone.utc).date()
+    years = [today.year - offset for offset in range(3)]
+    cache_version = today.strftime("%Y%m%d")
+
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    for index, year in enumerate(years):
+        calendar = fetch_calendar(year)
+        svg = build_svg(calendar, year)
+        year_output = Path(f"assets/city-{year}.svg")
+        year_output.write_text(svg, encoding="utf-8")
+        if index == 0:
+            OUTPUT.write_text(svg, encoding="utf-8")
+        print(f"Updated @{USERNAME} / {year}: {calendar['totalContributions']} contributions")
+
+    update_readme_year_selector(years, cache_version)
+    print(f"Updated README year selector: {', '.join(str(year) for year in years)}")
 
 if __name__ == "__main__":
     try:
