@@ -116,29 +116,19 @@ My default instinct: understand the system, find the friction, then make the use
 </div>
 
 <!-- contribution-city-years:start -->
-<details open>
-  <summary><strong>2026 · Current year</strong></summary>
-  <br />
-  <div align="center">
-    <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city-2026.svg?v=20261220" alt="aman-undirwade 2026 GitHub contribution city" width="100%" />
-  </div>
-</details>
+<p align="center">
+  <strong>SELECT YEAR</strong>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/aman-undirwade/aman-undirwade/blob/main/assets/city-2026.svg"><img src="https://img.shields.io/badge/2026-CURRENT-B6FF4A?style=flat-square&labelColor=090B10" alt="View 2026 contribution city" /></a>
+  &nbsp;
+  <a href="https://github.com/aman-undirwade/aman-undirwade/blob/main/assets/city-2025.svg"><img src="https://img.shields.io/badge/2025-VIEW-343947?style=flat-square&labelColor=090B10&color=343947" alt="View 2025 contribution city" /></a>
+  &nbsp;
+  <a href="https://github.com/aman-undirwade/aman-undirwade/blob/main/assets/city-2024.svg"><img src="https://img.shields.io/badge/2024-VIEW-343947?style=flat-square&labelColor=090B10&color=343947" alt="View 2024 contribution city" /></a>
+</p>
 
-<details>
-  <summary><strong>2025</strong></summary>
-  <br />
-  <div align="center">
-    <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city-2025.svg?v=20261220" alt="aman-undirwade 2025 GitHub contribution city" width="100%" />
-  </div>
-</details>
-
-<details>
-  <summary><strong>2024</strong></summary>
-  <br />
-  <div align="center">
-    <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city-2024.svg?v=20261220" alt="aman-undirwade 2024 GitHub contribution city" width="100%" />
-  </div>
-</details>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city-2026.svg?v=20261220" alt="aman-undirwade 2026 GitHub contribution city" width="100%" />
+</div>
 <!-- contribution-city-years:end -->
 
 <details>
