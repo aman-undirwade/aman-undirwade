@@ -116,11 +116,8 @@ My default instinct: understand the system, find the friction, then make the use
 </div>
 
 <div align="center">
-  <img src="./assets/city.svg" alt="Aman's live GitHub contribution city — each building represents a day, with height showing contribution volume." width="100%" />
+  <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city.svg?v=20261220-2220" alt="Aman contribution city" width="100%" />
 </div>
-<p align="center">
-  <sub>Each building is one day. The skyline is regenerated daily from your GitHub contribution calendar.</sub>
-</p>
 
 <details>
   <summary><strong>↳ Contribution streak</strong></summary>
