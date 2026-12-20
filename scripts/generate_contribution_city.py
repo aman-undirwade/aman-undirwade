@@ -267,7 +267,7 @@ def build_svg(calendar):
   <path d="M58 278H288" stroke="#343947"/>
   <text x="58" y="311" fill="#B6FF4A" font-family="monospace" font-size="12" font-weight="700" letter-spacing="1.3">{active_days:,} ACTIVE DAYS</text>
   <text x="58" y="339" fill="#8E76FF" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.1">PEAK DAY  /  {peak_day:,} CONTRIBUTIONS</text>
-  <g transform="translate(-109 -37) scale(1.14)">
+  <g transform="translate(-220 -82) scale(1.28)">
     {cells}
   </g>
   <path class="scanline" d="M405 190H1135" stroke="url(#scan)" stroke-width="1.2" opacity=".35"/>
