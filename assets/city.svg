@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title description">
+<title id="title">Aman Undirwade — Contribution City</title>
+<desc id="description">A branded preview of the live contribution city. The first GitHub Actions run replaces this preview with real contribution data.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0C1018"/><stop offset="1" stop-color="#131222"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#252936" stroke-width="1"/></pattern>
+</defs>
+<rect width="1200" height="500" rx="22" fill="url(#bg)"/><rect width="1200" height="500" rx="22" fill="url(#grid)"/>
+<circle cx="880" cy="210" r="390" fill="#B6FF4A" opacity=".06"/><circle cx="1080" cy="90" r="300" fill="#8E76FF" opacity=".09"/>
+<path d="M40 90H1160M40 452H1160" stroke="#343947"/><path d="M44 22V478M1156 22V478" stroke="#343947" stroke-dasharray="2 8"/>
+<text x="56" y="56" fill="#B6FF4A" font-family="monospace" font-size="12" font-weight="700" letter-spacing="2.4">FIELD NOTE / 002</text>
+<text x="56" y="113" fill="#F4F5F7" font-family="Arial,sans-serif" font-size="37" font-weight="800">CONTRIBUTION</text><text x="56" y="163" fill="#B6FF4A" font-family="Arial,sans-serif" font-size="54" font-weight="800">CITY.</text>
+<text x="58" y="229" fill="#F4F5F7" font-family="Arial,sans-serif" font-size="44" font-weight="800">LIVE SYNC</text><text x="60" y="254" fill="#A7ADBA" font-family="monospace" font-size="11" letter-spacing="1.7">FIRST REFRESH PENDING</text>
+<path d="M58 278H288" stroke="#343947"/><text x="58" y="311" fill="#B6FF4A" font-family="monospace" font-size="12" font-weight="700">WAITING FOR FIRST SYNC</text><text x="58" y="339" fill="#8E76FF" font-family="monospace" font-size="11" font-weight="700">DAILY REFRESH CONFIGURED</text>
+<text x="58" y="389" fill="#CAD0DC" font-family="Arial,sans-serif" font-size="13">Every building is one day.</text><text x="58" y="410" fill="#858B9A" font-family="Arial,sans-serif" font-size="12">Height follows contribution volume.</text>
+<path d="M435 430L1088 430L1150 402L497 402Z" fill="#1D222D" opacity=".34" stroke="#8E76FF" stroke-opacity=".17"/>
+<g fill="#8E76FF" opacity=".65">
+  <path d="M560 365l10 -5 10 5 -10 5z M560 365v28l10 5v-28z M570 370l10 -5v28l-10 5z"/>
+  <path d="M605 338l10 -5 10 5 -10 5z M605 338v55l10 5v-55z M615 343l10 -5v55l-10 5z"/>
+  <path d="M650 356l10 -5 10 5 -10 5z M650 356v37l10 5v-37z M660 361l10 -5v37l-10 5z"/>
+  <path d="M695 315l10 -5 10 5 -10 5z M695 315v78l10 5v-78z M705 320l10 -5v78l-10 5z"/>
+  <path d="M730 350l10 -5 10 5 -10 5z M730 350v43l10 5v-43z M740 355l10 -5v43l-10 5z"/>
+</g>
+<g fill="#B6FF4A" opacity=".78">
+  <path d="M780 290l10 -5 10 5 -10 5z M780 290v103l10 5V295z M790 295l10 -5v103l-10 5z"/>
+  <path d="M820 326l10 -5 10 5 -10 5z M820 326v67l10 5v-67z M830 331l10 -5v67l-10 5z"/>
+  <path d="M865 270l10 -5 10 5 -10 5z M865 270v123l10 5V275z M875 275l10 -5v123l-10 5z"/>
+  <path d="M910 313l10 -5 10 5 -10 5z M910 313v80l10 5v-80z M920 318l10 -5v80l-10 5z"/>
+  <path d="M955 283l10 -5 10 5 -10 5z M955 283v110l10 5V288z M965 288l10 -5v110l-10 5z"/>
+  <path d="M1000 340l10 -5 10 5 -10 5z M1000 340v53l10 5v-53z M1010 345l10 -5v53l-10 5z"/>
+  <path d="M1045 302l10 -5 10 5 -10 5z M1045 302v91l10 5v-91z M1055 307l10 -5v91l-10 5z"/>
+</g>
+<text x="56" y="474" fill="#B6FF4A" font-family="monospace" font-size="11" letter-spacing="1.5">@aman-undirwade</text><text x="1144" y="474" text-anchor="end" fill="#858B9A" font-family="monospace" font-size="10" letter-spacing="1.2">PREVIEW ONLY / FIRST LIVE SYNC PENDING</text>
+</svg>
