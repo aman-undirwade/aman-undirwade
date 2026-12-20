@@ -1,138 +1,139 @@
 <!--
-  GitHub Profile README for @aman-undirwade
-  Repository name must be exactly: aman-undirwade
-  GitHub supports Markdown + a limited subset of HTML. JavaScript, CSS, and iframes are not supported.
+  Profile README — Aman Undirwade
+  Visual direction: experimental editorial / systems field notes.
+  GitHub renders Markdown + a limited subset of HTML. The animated hero is a standalone SVG asset.
 -->
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1220,48:17324D,100:168C88&height=220&section=header&text=Aman%20Undirwade&fontSize=48&fontColor=F8FAFC&fontAlignY=36&desc=Founder%20%7C%20Data%20and%20Systems%20Builder&descSize=17&descAlignY=58&animation=fadeIn" alt="Aman Undirwade — Founder, Data and Systems Builder" width="100%" />
-</p>
+<div align="center">
+  <img src="./assets/hero.svg" alt="Aman Undirwade — Think in systems. Business, data and technology." width="100%" />
+</div>
+
+<div align="center">
+  <a href="https://mantispredict.com"><img src="https://img.shields.io/badge/BUILDING-MANTIS%20PREDICT-B6FF4A?style=flat-square&labelColor=090B10&color=B6FF4A" alt="Building Mantis Predict" /></a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/aman-undirwade/"><img src="https://img.shields.io/badge/CONNECT-LINKEDIN-8E76FF?style=flat-square&labelColor=090B10&color=8E76FF" alt="Connect on LinkedIn" /></a>
+  &nbsp;
+  <a href="https://github.com/aman-undirwade"><img src="https://img.shields.io/badge/EXPLORE-GITHUB-F4F5F7?style=flat-square&labelColor=090B10&color=343947" alt="Explore GitHub" /></a>
+</div>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=2800&pause=900&color=36CFC9&center=true&vCenter=true&width=720&lines=Turning+business+problems+into+systems.;Making+data+useful+for+better+decisions.;Building+Mantis+Predict.;Exploring+applied+machine+learning." alt="Animated introduction" />
-</p>
-
-<p align="center">
-  <a href="https://mantispredict.com"><img src="https://img.shields.io/badge/Building-Mantis%20Predict-102A43?style=for-the-badge&logo=target&logoColor=36CFC9" alt="Building Mantis Predict" /></a>
-  <a href="https://www.linkedin.com/in/aman-undirwade/"><img src="https://img.shields.io/badge/Connect-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://github.com/aman-undirwade"><img src="https://img.shields.io/badge/Explore-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+  <code>FOUNDER</code> &nbsp;·&nbsp; <code>DATA</code> &nbsp;·&nbsp; <code>SYSTEMS</code> &nbsp;·&nbsp; <code>PRODUCT</code>
 </p>
 
 ---
 
-## About me
+## 00 / The premise
 
-Hey, I'm **Aman**. I build at the intersection of **business, data, and technology**.
+I’m **Aman** — a builder interested in what happens when business problems meet data and technology.
 
-I'm building **[Mantis Predict](https://mantispredict.com)**, a services-tech company focused on helping manufacturers, distributors, and consumer businesses find profit leaks, improve processes, connect business systems, and build better performance visibility.
+I’m building **[Mantis Predict](https://mantispredict.com)**, a services-tech company helping manufacturers, distributors, and consumer businesses find profit leaks, improve processes, connect systems, and build better performance visibility.
 
-Alongside that, I explore **data analytics and applied machine learning**—especially practical ways to turn complex data into clearer decisions.
+My default instinct: understand the system, find the friction, then make the useful thing work.
 
-## What I'm focused on
+## 01 / Where I put my energy
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <h3>🏗️ Business systems</h3>
-      Building Mantis Predict around business diagnostics, systems integration, and ongoing performance improvement.
+    <td width="33%" valign="top">
+      <strong>01 — BUSINESS SYSTEMS</strong>
+      <br /><br />
+      Diagnosing operational friction, profitability gaps, disconnected workflows, and the processes behind them.
     </td>
-    <td width="50%" valign="top">
-      <h3>📊 Data & intelligence</h3>
-      Exploring analytics, predictive modelling, and machine learning for real-world problems.
+    <td width="33%" valign="top">
+      <strong>02 — DATA & INTELLIGENCE</strong>
+      <br /><br />
+      Turning raw information into useful signals through analytics, predictive modelling, and machine learning.
     </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>⚙️ Building products</h3>
-      Working across web applications, backend services, databases, and connected workflows.
-    </td>
-    <td width="50%" valign="top">
-      <h3>🧠 Learning by building</h3>
-      I like taking an idea from a rough problem statement to a working, testable implementation.
+    <td width="33%" valign="top">
+      <strong>03 — PRODUCT ENGINEERING</strong>
+      <br /><br />
+      Building web applications, backend workflows, and connected tools that make work clearer and easier.
     </td>
   </tr>
 </table>
 
-## Featured work
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=14&duration=2600&pause=850&color=B6FF4A&center=true&vCenter=true&width=760&lines=OBSERVE+THE+SYSTEM.;FIND+THE+FRICTION.;CONNECT+THE+SIGNALS.;MAKE+THE+CHANGE+USEFUL." alt="Observe the system. Find the friction. Connect the signals. Make the change useful." />
+</p>
+
+## 02 / Selected work
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://mantispredict.com"><strong>🌐 Mantis Predict</strong></a><br />
-      A business performance and systems venture focused on identifying profit leaks, improving operations, and connecting workflows.
+      <a href="https://mantispredict.com"><strong>↗ MANTIS PREDICT</strong></a>
       <br /><br />
-      <a href="https://github.com/aman-undirwade/Mantis-Predict"><img src="https://img.shields.io/badge/View%20public%20repo-181717?style=flat-square&logo=github&logoColor=white" alt="Mantis Predict public repository" /></a>
-      <a href="https://mantispredict.com"><img src="https://img.shields.io/badge/Visit%20website-168C88?style=flat-square&logo=googlechrome&logoColor=white" alt="Visit Mantis Predict" /></a>
+      Business performance, profitability diagnostics, and systems transformation. Building practical ways to help growing businesses operate with more clarity and fewer leaks.
+      <br /><br />
+      <a href="https://github.com/aman-undirwade/Mantis-Predict"><img src="https://img.shields.io/badge/SOURCE-REPOSITORY-343947?style=flat-square&logo=github&logoColor=white" alt="Mantis Predict repository" /></a>
+      &nbsp;
+      <a href="https://mantispredict.com"><img src="https://img.shields.io/badge/LIVE-WEBSITE-B6FF4A?style=flat-square&labelColor=090B10" alt="Mantis Predict website" /></a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/aman-undirwade/DATA110-Capstone"><strong>🛩️ Aircraft Engine Predictive Maintenance</strong></a><br />
+      <a href="https://github.com/aman-undirwade/DATA110-Capstone"><strong>↗ AIRCRAFT ENGINE PREDICTIVE MAINTENANCE</strong></a>
+      <br /><br />
       A machine-learning capstone using NASA C-MAPSS FD004 to explore early failure detection, warning horizons, engine-aware validation, model comparison, and SHAP interpretation.
       <br /><br />
-      <a href="https://github.com/aman-undirwade/DATA110-Capstone"><img src="https://img.shields.io/badge/Explore%20capstone-181717?style=flat-square&logo=github&logoColor=white" alt="Explore predictive maintenance capstone" /></a>
-      <img src="https://img.shields.io/badge/Python-Machine%20Learning-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python machine learning" />
+      <a href="https://github.com/aman-undirwade/DATA110-Capstone"><img src="https://img.shields.io/badge/EXPLORE-CAPSTONE-8E76FF?style=flat-square&labelColor=090B10" alt="Explore predictive maintenance capstone" /></a>
     </td>
   </tr>
 </table>
 
-## Tools & technologies
+## 03 / The toolkit
 
 <p>
-  <strong>Data & machine learning</strong><br />
-  <img src="https://skillicons.dev/icons?i=python,sklearn" alt="Python and machine learning tools" />
+  <strong>DATA / MACHINE LEARNING</strong><br />
+  <img src="https://skillicons.dev/icons?i=python,sklearn" alt="Python and scikit-learn" />
 </p>
 <p>
-  <strong>Web & application development</strong><br />
+  <strong>WEB / APPLICATIONS</strong><br />
   <img src="https://skillicons.dev/icons?i=typescript,javascript,nextjs,react,nodejs,express,tailwind" alt="TypeScript, JavaScript, Next.js, React, Node.js, Express, and Tailwind CSS" />
 </p>
 <p>
-  <strong>Data platforms & developer tools</strong><br />
+  <strong>DATA / INFRASTRUCTURE / DELIVERY</strong><br />
   <img src="https://skillicons.dev/icons?i=postgres,mongodb,supabase,git,github,vercel" alt="PostgreSQL, MongoDB, Supabase, Git, GitHub, and Vercel" />
 </p>
 
 <details>
-  <summary><strong>More about what I work on</strong></summary>
+  <summary><strong>↳ Open the working notes</strong></summary>
   <br />
 
-  - **Business analysis:** understanding operational processes, performance visibility, and profitability drivers.
-  - **Predictive analytics:** preparing datasets, comparing machine-learning models, evaluating prediction thresholds, and interpreting model behaviour.
-  - **Application development:** building web experiences and backend workflows that connect data, people, and business processes.
-  - **Systems thinking:** looking for practical ways to reduce manual work, improve reliability, and make information easier to act on.
+  - **Business analysis:** process mapping, operating visibility, profitability drivers, and performance measurement.
+  - **Predictive analytics:** dataset preparation, model comparison, validation design, and model interpretation.
+  - **Application development:** frontend experiences, backend services, databases, and connected workflows.
+  - **Systems thinking:** reducing manual effort, improving reliability, and making information easier to act on.
 </details>
 
-## GitHub activity
+## 04 / The activity signal
 
-<p align="center">
-  <a href="https://github.com/aman-undirwade">
-    <img height="165" src="https://github-readme-stats.vercel.app/api?username=aman-undirwade&show_icons=true&hide_border=true&rank_icon=github&theme=transparent&include_all_commits=true" alt="Aman's GitHub statistics" />
-  </a>
-  <a href="https://github.com/aman-undirwade">
-    <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=aman-undirwade&layout=compact&hide_border=true&theme=transparent&langs_count=8" alt="Most used languages on GitHub" />
-  </a>
-</p>
+<div align="center">
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=aman-undirwade&show_icons=true&hide_border=true&rank_icon=github&bg_color=090B10&title_color=B6FF4A&text_color=CAD0DC&icon_color=8E76FF&include_all_commits=true" alt="GitHub statistics" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=aman-undirwade&layout=compact&hide_border=true&bg_color=090B10&title_color=B6FF4A&text_color=CAD0DC&langs_count=8" alt="Most used languages" />
+</div>
 
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=aman-undirwade&bg_color=00000000&color=36CFC9&line=168C88&point=36CFC9&area=true&hide_border=true" alt="GitHub contribution activity graph" width="100%" />
-</p>
+<div align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=aman-undirwade&bg_color=090B10&color=CAD0DC&line=B6FF4A&point=8E76FF&area=true&hide_border=true" alt="GitHub contribution activity graph" width="100%" />
+</div>
 
 <details>
-  <summary><strong>Contribution streak</strong></summary>
+  <summary><strong>↳ Contribution streak</strong></summary>
   <br />
-  <p align="center">
-    <img src="https://streak-stats.demolab.com?user=aman-undirwade&hide_border=true&theme=transparent" alt="GitHub contribution streak" />
-  </p>
+  <div align="center">
+    <img src="https://streak-stats.demolab.com?user=aman-undirwade&hide_border=true&background=090B10&ring=B6FF4A&fire=8E76FF&currStreakLabel=B6FF4A&sideLabels=CAD0DC&dates=858B9A" alt="GitHub contribution streak" />
+  </div>
 </details>
 
-## Find me around the web
+## 05 / Elsewhere
 
-<p>
-  <a href="https://mantispredict.com"><img src="https://img.shields.io/badge/Website-mantispredict.com-168C88?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Mantis Predict website" /></a>
-  <a href="https://www.linkedin.com/in/aman-undirwade/"><img src="https://img.shields.io/badge/LinkedIn-Aman%20Undirwade-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Aman on LinkedIn" /></a>
-</p>
-
-<p align="center">
-  <sub>Building, learning, and improving—one project at a time.</sub>
-</p>
+<div align="center">
+  <a href="https://mantispredict.com"><img src="https://img.shields.io/badge/MANTIS%20PREDICT-090B10?style=for-the-badge&logo=googlechrome&logoColor=B6FF4A" alt="Mantis Predict" /></a>
+  <a href="https://www.linkedin.com/in/aman-undirwade/"><img src="https://img.shields.io/badge/LINKEDIN-090B10?style=for-the-badge&logo=linkedin&logoColor=8E76FF" alt="LinkedIn" /></a>
+  <a href="https://github.com/aman-undirwade"><img src="https://img.shields.io/badge/GITHUB-090B10?style=for-the-badge&logo=github&logoColor=F4F5F7" alt="GitHub" /></a>
+</div>
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:168C88,48:17324D,100:0B1220&height=110&section=footer" alt="Decorative footer" width="100%" />
+  <sub>LESS NOISE. BETTER SIGNAL. MORE USEFUL SYSTEMS.</sub>
+</p>
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:090B10,50:343947,100:B6FF4A&height=3" alt="" width="100%" />
 </p>
