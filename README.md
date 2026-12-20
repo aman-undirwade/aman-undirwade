@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/hero?username=aman-undirwade&theme=aurora&mode=light" />
-    <img src="https://www.gitskins.com/api/section/hero?username=torvalds&theme=aurora&mode=dark" width="100%" alt="Animated GitHub profile hero for Linus Torvalds" />
+    <img src="https://www.gitskins.com/api/section/hero?username=aman-undirwade&theme=aurora&mode=dark" width="100%" alt="Animated GitHub profile hero for Linus Torvalds" />
   </picture>
 </p>
 
