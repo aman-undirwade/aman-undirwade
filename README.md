@@ -1,8 +1,4 @@
 <p align="center">
-  <img src="https://www.gitskins.com/api/section/wordmark?username=torvalds&theme=aurora&label=Linus%20Torvalds" width="100%" alt="3D ASCII wordmark for Linus Torvalds" />
-</p>
-
-<p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/hero?username=torvalds&theme=aurora&mode=light" />
     <img src="https://www.gitskins.com/api/section/hero?username=torvalds&theme=aurora&mode=dark" width="100%" alt="Animated GitHub profile hero for Linus Torvalds" />
