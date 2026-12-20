@@ -116,7 +116,7 @@ My default instinct: understand the system, find the friction, then make the use
 </div>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city.svg?v=20261220-2220" alt="Aman contribution city" width="100%" />
+  <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city.svg?v=20261220-2225" alt="Aman contribution city" width="100%" />
 </div>
 
 <details>
