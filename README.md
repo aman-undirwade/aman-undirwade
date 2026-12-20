@@ -5,6 +5,10 @@
 -->
 
 <div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:090B10,50:343947,100:8E76FF&height=150&section=header&text=Aman%20Undirwade&fontSize=42&fontColor=F4F5F7&fontAlignY=34&desc=Business%20and%20Systems%20Builder&descSize=14&descAlignY=56&animation=twinkling" alt="Animated wave header for Aman Undirwade" width="100%" />
+</div>
+
+<div align="center">
   <img src="./assets/hero.svg" alt="Aman Undirwade — Think in systems. Business, data and technology." width="100%" />
 </div>
 
@@ -135,5 +139,5 @@ My default instinct: understand the system, find the friction, then make the use
   <sub>LESS NOISE. BETTER SIGNAL. MORE USEFUL SYSTEMS.</sub>
 </p>
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:090B10,50:343947,100:B6FF4A&height=3" alt="" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:B6FF4A,50:343947,100:090B10&height=82&section=footer" alt="Subtle animated profile footer wave" width="100%" />
 </p>
