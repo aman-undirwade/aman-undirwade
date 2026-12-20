@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
+  <title id="title">Aman Undirwade — Think in systems</title>
+  <desc id="desc">An experimental dark editorial hero with animated orbital geometry, representing business, data and technology working as one system.</desc>
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#252936" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowA">
+      <stop offset="0" stop-color="#B6FF4A" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#B6FF4A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB">
+      <stop offset="0" stop-color="#8E76FF" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#8E76FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B6FF4A"/>
+      <stop offset="1" stop-color="#8E76FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="480" fill="#090B10"/>
+  <rect width="1200" height="480" fill="url(#grid)" opacity=".68"/>
+  <circle cx="930" cy="225" r="350" fill="url(#glowA)"/>
+  <circle cx="1080" cy="80" r="260" fill="url(#glowB)"/>
+
+  <g fill="none" stroke="#343947" opacity=".8">
+    <path d="M0 86H1200M0 420H1200"/>
+    <path d="M54 0V480M1146 0V480" stroke-dasharray="2 8"/>
+  </g>
+
+  <g font-family="monospace" font-size="12" letter-spacing="2.5">
+    <text x="68" y="55" fill="#B6FF4A">FIELD NOTE / 001</text>
+    <text x="1132" y="55" text-anchor="end" fill="#7E8494">BUSINESS × DATA × TECHNOLOGY</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <text x="66" y="184" font-size="77" letter-spacing="-4" fill="#F4F5F7">THINK IN</text>
+    <text x="66" y="270" font-size="94" letter-spacing="-5" fill="#B6FF4A">SYSTEMS.</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#A7ADBA">
+    <text x="72" y="322">I turn messy problems into clearer decisions,</text>
+    <text x="72" y="350">connected workflows, and useful technology.</text>
+  </g>
+
+  <g transform="translate(890 245)">
+    <circle r="176" fill="none" stroke="#343947" stroke-width="1" stroke-dasharray="2 9"/>
+    <circle r="142" fill="none" stroke="#596071" stroke-width="1" opacity=".75"/>
+    <ellipse rx="142" ry="62" fill="none" stroke="#8E76FF" stroke-width="1.5" opacity=".8" transform="rotate(-32)">
+      <animateTransform attributeName="transform" type="rotate" from="-32" to="328" dur="36s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse rx="142" ry="62" fill="none" stroke="#B6FF4A" stroke-width="1.5" opacity=".85" transform="rotate(55)">
+      <animateTransform attributeName="transform" type="rotate" from="55" to="-305" dur="44s" repeatCount="indefinite"/>
+    </ellipse>
+    <circle r="92" fill="#11151E" stroke="#4B5262" stroke-width="1.2"/>
+    <circle r="72" fill="none" stroke="url(#beam)" stroke-width="1.5" stroke-dasharray="8 7">
+      <animate attributeName="stroke-dashoffset" from="0" to="60" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <g>
+      <path d="M0 -53L46 -26L46 27L0 54L-46 27L-46 -26Z" fill="#171D28" stroke="#B6FF4A" stroke-width="1.5"/>
+      <path d="M0 -53L0 0L46 -26M0 0L-46 -26M0 0L0 54M0 0L46 27M0 0L-46 27" fill="none" stroke="#596071" stroke-width="1"/>
+      <path d="M0 -53L46 -26L0 0Z" fill="#B6FF4A" opacity=".18"/>
+      <path d="M0 0L46 27L0 54Z" fill="#8E76FF" opacity=".22"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/>
+    </g>
+    <circle cx="0" cy="-142" r="7" fill="#B6FF4A">
+      <animate attributeName="r" values="5;8;5" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="123" cy="71" r="6" fill="#8E76FF">
+      <animate attributeName="opacity" values=".35;1;.35" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="-124" cy="71" r="5" fill="#F4F5F7"/>
+    <path d="M-176 0H-145M145 0H176M0-176V-145M0 145V176" stroke="#B6FF4A" stroke-width="1.5"/>
+  </g>
+
+  <g font-family="monospace" font-size="10" fill="#858B9A" letter-spacing="1.5">
+    <text x="68" y="450">AMAN UNDIRWADE</text>
+    <text x="1132" y="450" text-anchor="end">OBSERVE  /  CONNECT  /  IMPROVE</text>
+  </g>
+  <circle cx="1043" cy="450" r="3" fill="#B6FF4A">
+    <animate attributeName="opacity" values=".25;1;.25" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+</svg>
