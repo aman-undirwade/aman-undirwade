@@ -267,10 +267,11 @@ def build_svg(calendar):
   <path d="M58 278H288" stroke="#343947"/>
   <text x="58" y="311" fill="#B6FF4A" font-family="monospace" font-size="12" font-weight="700" letter-spacing="1.3">{active_days:,} ACTIVE DAYS</text>
   <text x="58" y="339" fill="#8E76FF" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.1">PEAK DAY  /  {peak_day:,} CONTRIBUTIONS</text>
-  <path d="M435 430L1088 430L1150 402L497 402Z" fill="#171D28" opacity=".72" stroke="#8E76FF" stroke-opacity=".17"/>
-  {cells}
+  <g transform="translate(-109 -37) scale(1.14)">
+    {cells}
+  </g>
   <path class="scanline" d="M405 190H1135" stroke="url(#scan)" stroke-width="1.2" opacity=".35"/>
-  <circle class="pulse" cx="1116" cy="74" r="4" fill="#B6FF4A"/>
+  <circle class="pulse" cx="1038" cy="234" r="4" fill="#B6FF4A"/>
   <text x="56" y="474" fill="#B6FF4A" font-family="monospace" font-size="11" letter-spacing="1.5">@{username}</text>
 </svg>
 '''
