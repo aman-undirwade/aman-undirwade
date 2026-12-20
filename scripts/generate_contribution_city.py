@@ -163,13 +163,13 @@ def build_svg(calendar):
     <linearGradient id="scan" x1="0" x2="1"><stop offset="0" stop-color="#B6FF4A" stop-opacity="0"/><stop offset=".5" stop-color="#B6FF4A" stop-opacity=".8"/><stop offset="1" stop-color="#8E76FF" stop-opacity="0"/></linearGradient>
   </defs>
   <style>
-    .cell { transform-box:fill-box; transform-origin:50% 100%; animation:rise 850ms cubic-bezier(.2,.8,.2,1) both; }
-    @keyframes rise { from { opacity:0; transform:translateY(16px); } to { transform:translateY(0); } }
-    .pulse { animation:pulse 3.6s ease-in-out infinite; }
-    @keyframes pulse { 0%,100% { opacity:.28; } 50% { opacity:.9; } }
-    .scanline { animation:scan 7s ease-in-out infinite; }
-    @keyframes scan { 0%,100% { transform:translateX(-30px); opacity:.18; } 50% { transform:translateX(40px); opacity:.65; } }
-    @media (prefers-reduced-motion: reduce) { .cell,.pulse,.scanline { animation:none !important; } }
+    .cell {{ transform-box:fill-box; transform-origin:50% 100%; animation:rise 850ms cubic-bezier(.2,.8,.2,1) both; }}
+    @keyframes rise {{ from {{ opacity:0; transform:translateY(16px); }} to {{ transform:translateY(0); }} }}
+    .pulse {{ animation:pulse 3.6s ease-in-out infinite; }}
+    @keyframes pulse {{ 0%,100% {{ opacity:.28; }} 50% {{ opacity:.9; }} }}
+    .scanline {{ animation:scan 7s ease-in-out infinite; }}
+    @keyframes scan {{ 0%,100% {{ transform:translateX(-30px); opacity:.18; }} 50% {{ transform:translateX(40px); opacity:.65; }} }}
+    @media (prefers-reduced-motion: reduce) {{ .cell,.pulse,.scanline {{ animation:none !important; }} }}
   </style>
   <rect width="1200" height="500" rx="22" fill="url(#bg)"/>
   <rect width="1200" height="500" rx="22" fill="url(#grid)"/>
