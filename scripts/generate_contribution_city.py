@@ -230,9 +230,9 @@ def build_svg(calendar):
     username = html.escape(USERNAME, quote=True)
 
     return f'''<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 72 1200 428" role="img" aria-labelledby="title description">
   <title id="title">{username} — Live GitHub Contribution City</title>
-  <desc id="description">An animated isometric contribution skyline in charcoal, electric lime and violet. Each building represents one day in the GitHub contribution calendar; taller buildings mean more contributions.</desc>
+  <desc id="description">An animated isometric contribution skyline in charcoal, electric lime and violet, visualizing GitHub contributions.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0C1018"/><stop offset=".62" stop-color="#090B10"/><stop offset="1" stop-color="#131222"/></linearGradient>
     <radialGradient id="limeGlow"><stop offset="0" stop-color="#B6FF4A" stop-opacity=".16"/><stop offset="1" stop-color="#B6FF4A" stop-opacity="0"/></radialGradient>
@@ -254,13 +254,12 @@ def build_svg(calendar):
     @keyframes scan {{ 0%,100% {{ transform:translateX(-30px); opacity:.18; }} 50% {{ transform:translateX(40px); opacity:.65; }} }}
     @media (prefers-reduced-motion: reduce) {{ .cell,.pulse,.scanline {{ animation:none !important; }} }}
   </style>
-  <rect width="1200" height="500" rx="22" fill="url(#bg)"/>
-  <rect width="1200" height="500" rx="22" fill="url(#grid)"/>
+  <rect y="72" width="1200" height="428" rx="22" fill="url(#bg)"/>
+  <rect y="72" width="1200" height="428" rx="22" fill="url(#grid)"/>
   <circle cx="880" cy="210" r="390" fill="url(#limeGlow)"/>
   <circle cx="1080" cy="90" r="300" fill="url(#violetGlow)"/>
   <path d="M40 90H1160M40 452H1160" stroke="#343947" stroke-width="1" opacity=".75"/>
-  <path d="M44 22V478M1156 22V478" stroke="#343947" stroke-dasharray="2 8" opacity=".75"/>
-  <text x="56" y="56" fill="#B6FF4A" font-family="monospace" font-size="12" font-weight="700" letter-spacing="2.4">FIELD NOTE / 002</text>
+  <path d="M44 72V478M1156 72V478" stroke="#343947" stroke-dasharray="2 8" opacity=".75"/>
   <text x="56" y="113" fill="#F4F5F7" font-family="Arial,Helvetica,sans-serif" font-size="37" font-weight="800" letter-spacing="-1.2">CONTRIBUTION</text>
   <text x="56" y="163" fill="#B6FF4A" font-family="Arial,Helvetica,sans-serif" font-size="54" font-weight="800" letter-spacing="-2">CITY.</text>
   <text x="58" y="229" fill="#F4F5F7" font-family="Arial,Helvetica,sans-serif" font-size="48" font-weight="800">{scale_count(total)}</text>
@@ -268,14 +267,11 @@ def build_svg(calendar):
   <path d="M58 278H288" stroke="#343947"/>
   <text x="58" y="311" fill="#B6FF4A" font-family="monospace" font-size="12" font-weight="700" letter-spacing="1.3">{active_days:,} ACTIVE DAYS</text>
   <text x="58" y="339" fill="#8E76FF" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.1">PEAK DAY  /  {peak_day:,} CONTRIBUTIONS</text>
-  <text x="58" y="389" fill="#CAD0DC" font-family="Arial,Helvetica,sans-serif" font-size="13">Every building is one day.</text>
-  <text x="58" y="410" fill="#858B9A" font-family="Arial,Helvetica,sans-serif" font-size="12">Height follows contribution volume.</text>
   <path d="M435 430L1088 430L1150 402L497 402Z" fill="#171D28" opacity=".72" stroke="#8E76FF" stroke-opacity=".17"/>
   {cells}
   <path class="scanline" d="M405 190H1135" stroke="url(#scan)" stroke-width="1.2" opacity=".35"/>
   <circle class="pulse" cx="1116" cy="74" r="4" fill="#B6FF4A"/>
   <text x="56" y="474" fill="#B6FF4A" font-family="monospace" font-size="11" letter-spacing="1.5">@{username}</text>
-  <text x="1144" y="474" text-anchor="end" fill="#858B9A" font-family="monospace" font-size="10" letter-spacing="1.2">{html.escape(period, quote=True)}  /  SYNCED FROM GITHUB</text>
 </svg>
 '''
 
