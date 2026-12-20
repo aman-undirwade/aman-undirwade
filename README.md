@@ -116,8 +116,11 @@ My default instinct: understand the system, find the friction, then make the use
 </div>
 
 <div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=aman-undirwade&bg_color=090B10&color=CAD0DC&line=B6FF4A&point=8E76FF&area=true&hide_border=true" alt="GitHub contribution activity graph" width="100%" />
+  <img src="./assets/city.svg" alt="Aman's live GitHub contribution city — each building represents a day, with height showing contribution volume." width="100%" />
 </div>
+<p align="center">
+  <sub>Each building is one day. The skyline is regenerated daily from your GitHub contribution calendar.</sub>
+</p>
 
 <details>
   <summary><strong>↳ Contribution streak</strong></summary>
