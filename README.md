@@ -115,9 +115,31 @@ My default instinct: understand the system, find the friction, then make the use
   <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=aman-undirwade&layout=compact&hide_border=true&bg_color=090B10&title_color=B6FF4A&text_color=CAD0DC&langs_count=8" alt="Most used languages" />
 </div>
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city.svg?v=20261220-2225" alt="Aman contribution city" width="100%" />
-</div>
+<!-- contribution-city-years:start -->
+<details open>
+  <summary><strong>2026 · Current year</strong></summary>
+  <br />
+  <div align="center">
+    <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city-2026.svg?v=20261220" alt="Aman's 2026 GitHub contribution city" width="100%" />
+  </div>
+</details>
+
+<details>
+  <summary><strong>2025</strong></summary>
+  <br />
+  <div align="center">
+    <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city-2025.svg?v=20261220" alt="Aman's 2025 GitHub contribution city" width="100%" />
+  </div>
+</details>
+
+<details>
+  <summary><strong>2024</strong></summary>
+  <br />
+  <div align="center">
+    <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city-2024.svg?v=20261220" alt="Aman's 2024 GitHub contribution city" width="100%" />
+  </div>
+</details>
+<!-- contribution-city-years:end -->
 
 <details>
   <summary><strong>↳ Contribution streak</strong></summary>
