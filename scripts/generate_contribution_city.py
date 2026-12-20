@@ -117,7 +117,7 @@ def render_day(week_index, day_index, day, max_count):
     top = [(x, base_y-height), (x+10, base_y-height-5), (x+20, base_y-height), (x+10, base_y-height+5)]
     left = [(x, base_y-height), (x+10, base_y-height+5), (x+10, base_y+5), (x, base_y)]
     right = [(x+10, base_y-height+5), (x+20, base_y-height), (x+20, base_y), (x+10, base_y+5)]
-    delay = min(1.4, (week_index * 7 + day_index) * .0025)
+    delay = min(3.0, (week_index + day_index) * .045)
     opacity = ".22" if count == 0 else ".98"
     label = html.escape(f"{day.get('date', '')}: {count} contributions")
     return (
@@ -163,8 +163,13 @@ def build_svg(calendar):
     <linearGradient id="scan" x1="0" x2="1"><stop offset="0" stop-color="#B6FF4A" stop-opacity="0"/><stop offset=".5" stop-color="#B6FF4A" stop-opacity=".8"/><stop offset="1" stop-color="#8E76FF" stop-opacity="0"/></linearGradient>
   </defs>
   <style>
-    .cell {{ transform-box:fill-box; transform-origin:50% 100%; animation:rise 850ms cubic-bezier(.2,.8,.2,1) both; }}
-    @keyframes rise {{ from {{ opacity:0; transform:translateY(16px); }} to {{ transform:translateY(0); }} }}
+    /* Each voxel compresses against the ground plane, then rises from its base. */
+    .cell {{ transform-box:fill-box; transform-origin:50% 100%; animation:rise 1100ms cubic-bezier(.16,.82,.24,1) both; }}
+    @keyframes rise {{
+      0% {{ transform:translateY(16px) scaleY(.015); }}
+      78% {{ transform:translateY(-2px) scaleY(1.035); }}
+      100% {{ transform:translateY(0) scaleY(1); }}
+    }}
     .pulse {{ animation:pulse 3.6s ease-in-out infinite; }}
     @keyframes pulse {{ 0%,100% {{ opacity:.28; }} 50% {{ opacity:.9; }} }}
     .scanline {{ animation:scan 7s ease-in-out infinite; }}
