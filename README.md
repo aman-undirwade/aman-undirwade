@@ -120,7 +120,7 @@ My default instinct: understand the system, find the friction, then make the use
   <summary><strong>2026 · Current year</strong></summary>
   <br />
   <div align="center">
-    <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city-2026.svg?v=20261220" alt="Aman's 2026 GitHub contribution city" width="100%" />
+    <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city-2026.svg?v=20261220" alt="aman-undirwade 2026 GitHub contribution city" width="100%" />
   </div>
 </details>
 
@@ -128,7 +128,7 @@ My default instinct: understand the system, find the friction, then make the use
   <summary><strong>2025</strong></summary>
   <br />
   <div align="center">
-    <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city-2025.svg?v=20261220" alt="Aman's 2025 GitHub contribution city" width="100%" />
+    <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city-2025.svg?v=20261220" alt="aman-undirwade 2025 GitHub contribution city" width="100%" />
   </div>
 </details>
 
@@ -136,7 +136,7 @@ My default instinct: understand the system, find the friction, then make the use
   <summary><strong>2024</strong></summary>
   <br />
   <div align="center">
-    <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city-2024.svg?v=20261220" alt="Aman's 2024 GitHub contribution city" width="100%" />
+    <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city-2024.svg?v=20261220" alt="aman-undirwade 2024 GitHub contribution city" width="100%" />
   </div>
 </details>
 <!-- contribution-city-years:end -->
