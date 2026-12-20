@@ -118,10 +118,11 @@ def render_day(week_index, day_index, day, max_count):
 
     # A quiet day gets a low block; active days become progressively taller towers.
     height = 3.2 if count == 0 else 11.0 + 66.0 * (count / max(1, max_count)) ** 0.68
-    roof_colors = ["#15243A", "#174A80", "#1D69B5", "#168FC7", "#24D9F4"]
-    roof_color = roof_colors[level]
-    left_color = "#071322" if count else "#101A29"
-    right_color = "#0A1D35" if count else "#131D2D"
+    # Profile palette: electric-lime roofs, charcoal fronts, olive side faces.
+    roof_color = "#B6FF4A" if count else "#263B2A"
+    roof_opacity = [".18", ".38", ".58", ".78", "1.0"][level]
+    left_color = "#10151E"
+    right_color = "#263B2A"
 
     # Isometric roof and the two visible building faces.
     roof = [
@@ -148,24 +149,23 @@ def render_day(week_index, day_index, day, max_count):
     parts = [
         f'<g class="cell" style="animation-delay:{delay:.3f}s" opacity="{opacity}">',
         f'<title>{label}</title>',
-        # Deep navy building walls with a subtle blue edge.
-        f'<polygon points="{points(left_face)}" fill="{left_color}" stroke="#153654" stroke-opacity=".65" stroke-width=".55"/>',
-        f'<polygon points="{points(right_face)}" fill="{right_color}" stroke="#1D4770" stroke-opacity=".7" stroke-width=".55"/>',
+        # Charcoal front and dark-olive side, edged with restrained lime and violet.
+        f'<polygon points="{points(left_face)}" fill="{left_color}" stroke="#263B2A" stroke-opacity=".72" stroke-width=".55"/>',
+        f'<polygon points="{points(right_face)}" fill="{right_color}" stroke="#8E76FF" stroke-opacity=".22" stroke-width=".55"/>',
     ]
 
     # Small cyan/blue windows follow the perspective of each isometric face.
     if count > 0:
         floor_step = 8.2
         floors = max(1, int((height - 5.0) / floor_step))
-        window_colors = ["#167BC4", "#23BDEB", "#51E9F7", "#2A8DFF"]
+        window_opacity = .62 + level * .08
         for floor in range(floors):
             vertical = 3.7 + floor * floor_step
             for column in range(2):
                 along = .19 + column * .43
                 window_width = 2.15
                 window_height = 3.0
-                color_index = (week_index * 3 + day_index + floor + column) % len(window_colors)
-                window_color = window_colors[color_index]
+                window_color = "#D9FF91"
 
                 # Left facade: its horizontal edges slope down toward the right.
                 wx = x + along * (width / 2)
@@ -178,7 +178,7 @@ def render_day(week_index, day_index, day, max_count):
                     (wx, wy + window_height),
                 ]
                 parts.append(
-                    f'<polygon points="{points(left_window)}" fill="{window_color}" opacity=".94"/>'
+                    f'<polygon points="{points(left_window)}" fill="{window_color}" opacity="{window_opacity:.2f}"/>'
                 )
 
                 # Right facade: the perspective slopes in the opposite direction.
@@ -191,19 +191,19 @@ def render_day(week_index, day_index, day, max_count):
                     (rx, ry + window_height),
                 ]
                 parts.append(
-                    f'<polygon points="{points(right_window)}" fill="{window_color}" opacity=".9"/>'
+                    f'<polygon points="{points(right_window)}" fill="{window_color}" opacity="{max(.55, window_opacity - .06):.2f}"/>'
                 )
 
-    # The roof is drawn last so its crisp cyan/blue top plane stays clean.
+    # The roof is drawn last so its electric-lime surface stays crisp.
     roof_outline = points(roof)
     parts.append(
-        f'<polygon points="{roof_outline}" fill="{roof_color}" stroke="#45DDF5" stroke-opacity=".62" stroke-width=".7"/>'
+        f'<polygon points="{roof_outline}" fill="{roof_color}" opacity="{roof_opacity}" stroke="#B6FF4A" stroke-opacity=".72" stroke-width=".7"/>'
     )
     parts.append(
         f'<path d="M{x + width / 2:.1f},{base_y - height - depth / 2:.1f} '
         f'L{x + width:.1f},{base_y - height:.1f} '
         f'L{x + width / 2:.1f},{base_y - height + depth / 2:.1f} Z" '
-        f'fill="#63E8F6" opacity=".12"/>'
+        f'fill="#8E76FF" opacity=".12"/>'
     )
     parts.append('</g>')
     return "".join(parts)
@@ -270,7 +270,7 @@ def build_svg(calendar):
   <text x="58" y="339" fill="#8E76FF" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.1">PEAK DAY  /  {peak_day:,} CONTRIBUTIONS</text>
   <text x="58" y="389" fill="#CAD0DC" font-family="Arial,Helvetica,sans-serif" font-size="13">Every building is one day.</text>
   <text x="58" y="410" fill="#858B9A" font-family="Arial,Helvetica,sans-serif" font-size="12">Height follows contribution volume.</text>
-  <path d="M435 430L1088 430L1150 402L497 402Z" fill="#1D222D" opacity=".34" stroke="#8E76FF" stroke-opacity=".17"/>
+  <path d="M435 430L1088 430L1150 402L497 402Z" fill="#171D28" opacity=".72" stroke="#8E76FF" stroke-opacity=".17"/>
   {cells}
   <path class="scanline" d="M405 190H1135" stroke="url(#scan)" stroke-width="1.2" opacity=".35"/>
   <circle class="pulse" cx="1116" cy="74" r="4" fill="#B6FF4A"/>
