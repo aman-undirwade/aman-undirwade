@@ -103,32 +103,110 @@ def points(coords):
 
 
 def render_day(week_index, day_index, day, max_count):
+    """Render one contribution day as an isometric, window-lit city tower."""
     count = int(day.get("contributionCount") or 0)
     level = LEVELS.get(str(day.get("contributionLevel") or "NONE"), 0)
     if count and level == 0:
         ratio = count / max(1, max_count)
         level = 1 if ratio < .2 else 2 if ratio < .4 else 3 if ratio < .7 else 4
 
-    top_color, left_color, right_color = PALETTE[level]
+    # Preserve the existing 52 x 7 calendar projection and ground-plane layout.
     x = 500 + week_index * 11.3 - day_index * 11.3
     base_y = 168 + week_index * 4.15 + day_index * 4.15
-    height = 2.4 if count == 0 else 5.0 + count / max(1, max_count) * 55.0
+    width = 19.5
+    depth = 10.0
 
-    top = [(x, base_y-height), (x+10, base_y-height-5), (x+20, base_y-height), (x+10, base_y-height+5)]
-    left = [(x, base_y-height), (x+10, base_y-height+5), (x+10, base_y+5), (x, base_y)]
-    right = [(x+10, base_y-height+5), (x+20, base_y-height), (x+20, base_y), (x+10, base_y+5)]
+    # A quiet day gets a low block; active days become progressively taller towers.
+    height = 3.2 if count == 0 else 11.0 + 66.0 * (count / max(1, max_count)) ** 0.68
+    roof_colors = ["#15243A", "#174A80", "#1D69B5", "#168FC7", "#24D9F4"]
+    roof_color = roof_colors[level]
+    left_color = "#071322" if count else "#101A29"
+    right_color = "#0A1D35" if count else "#131D2D"
+
+    # Isometric roof and the two visible building faces.
+    roof = [
+        (x, base_y - height),
+        (x + width / 2, base_y - height - depth / 2),
+        (x + width, base_y - height),
+        (x + width / 2, base_y - height + depth / 2),
+    ]
+    left_face = [
+        roof[0], roof[3],
+        (x + width / 2, base_y + depth / 2),
+        (x, base_y),
+    ]
+    right_face = [
+        roof[3], roof[2],
+        (x + width, base_y),
+        (x + width / 2, base_y + depth / 2),
+    ]
+
     delay = min(3.0, (week_index + day_index) * .045)
-    opacity = ".22" if count == 0 else ".98"
+    opacity = ".24" if count == 0 else ".99"
     label = html.escape(f"{day.get('date', '')}: {count} contributions")
-    return (
-        f'<g class="cell" style="animation-delay:{delay:.3f}s" opacity="{opacity}">'
-        f'<title>{label}</title>'
-        f'<polygon points="{points(left)}" fill="{left_color}"/>'
-        f'<polygon points="{points(right)}" fill="{right_color}"/>'
-        f'<polygon points="{points(top)}" fill="{top_color}" stroke="#D9F99D" stroke-opacity=".08" stroke-width=".55"/>'
-        '</g>'
-    )
 
+    parts = [
+        f'<g class="cell" style="animation-delay:{delay:.3f}s" opacity="{opacity}">',
+        f'<title>{label}</title>',
+        # Deep navy building walls with a subtle blue edge.
+        f'<polygon points="{points(left_face)}" fill="{left_color}" stroke="#153654" stroke-opacity=".65" stroke-width=".55"/>',
+        f'<polygon points="{points(right_face)}" fill="{right_color}" stroke="#1D4770" stroke-opacity=".7" stroke-width=".55"/>',
+    ]
+
+    # Small cyan/blue windows follow the perspective of each isometric face.
+    if count > 0:
+        floor_step = 8.2
+        floors = max(1, int((height - 5.0) / floor_step))
+        window_colors = ["#167BC4", "#23BDEB", "#51E9F7", "#2A8DFF"]
+        for floor in range(floors):
+            vertical = 3.7 + floor * floor_step
+            for column in range(2):
+                along = .19 + column * .43
+                window_width = 2.15
+                window_height = 3.0
+                color_index = (week_index * 3 + day_index + floor + column) % len(window_colors)
+                window_color = window_colors[color_index]
+
+                # Left facade: its horizontal edges slope down toward the right.
+                wx = x + along * (width / 2)
+                wy = base_y - height + along * (depth / 2) + vertical
+                slope = window_width * depth / width
+                left_window = [
+                    (wx, wy),
+                    (wx + window_width, wy + slope),
+                    (wx + window_width, wy + slope + window_height),
+                    (wx, wy + window_height),
+                ]
+                parts.append(
+                    f'<polygon points="{points(left_window)}" fill="{window_color}" opacity=".94"/>'
+                )
+
+                # Right facade: the perspective slopes in the opposite direction.
+                rx = x + width / 2 + along * (width / 2)
+                ry = base_y - height + depth / 2 - along * (depth / 2) + vertical
+                right_window = [
+                    (rx, ry),
+                    (rx + window_width, ry - slope),
+                    (rx + window_width, ry - slope + window_height),
+                    (rx, ry + window_height),
+                ]
+                parts.append(
+                    f'<polygon points="{points(right_window)}" fill="{window_color}" opacity=".9"/>'
+                )
+
+    # The roof is drawn last so its crisp cyan/blue top plane stays clean.
+    roof_outline = points(roof)
+    parts.append(
+        f'<polygon points="{roof_outline}" fill="{roof_color}" stroke="#45DDF5" stroke-opacity=".62" stroke-width=".7"/>'
+    )
+    parts.append(
+        f'<path d="M{x + width / 2:.1f},{base_y - height - depth / 2:.1f} '
+        f'L{x + width:.1f},{base_y - height:.1f} '
+        f'L{x + width / 2:.1f},{base_y - height + depth / 2:.1f} Z" '
+        f'fill="#63E8F6" opacity=".12"/>'
+    )
+    parts.append('</g>')
+    return "".join(parts)
 
 def build_svg(calendar):
     weeks = calendar["weeks"]
