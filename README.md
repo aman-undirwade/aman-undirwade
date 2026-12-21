@@ -16,6 +16,10 @@
   <a href="https://github.com/aman-undirwade"><img src="https://img.shields.io/badge/EXPLORE-GITHUB-F4F5F7?style=flat-square&labelColor=090B10&color=343947" alt="Explore GitHub" /></a>
 </div>
 
+<p align="center">
+  <code>FOUNDER</code> &nbsp;·&nbsp; <code>DATA</code> &nbsp;·&nbsp; <code>SYSTEMS</code> &nbsp;·&nbsp; <code>PRODUCT</code>
+</p>
+
 <div align="center">
   <p align="center">
     <strong>SELECT YEAR</strong>
@@ -28,10 +32,6 @@
   </p>
   <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city-2026.svg?v=20261220" alt="aman-undirwade 2026 GitHub contribution city" width="100%" />
 </div>
-
-<p align="center">
-  <code>FOUNDER</code> &nbsp;·&nbsp; <code>DATA</code> &nbsp;·&nbsp; <code>SYSTEMS</code> &nbsp;·&nbsp; <code>PRODUCT</code>
-</p>
 
 ---
 
