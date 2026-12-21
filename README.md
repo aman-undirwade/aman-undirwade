@@ -5,7 +5,7 @@
 -->
 
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:090B10,50:343947,100:8E76FF&height=150&section=header&text=Aman%20Undirwade&fontSize=42&fontColor=F4F5F7&fontAlignY=34&animation=twinkling" alt="Animated wave header for Aman Undirwade" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:090B10,45:343947,72:263B2A,100:B6FF4A&height=150&section=header&text=Aman%20Undirwade&fontSize=42&fontColor=F4F5F7&fontAlignY=34&animation=twinkling" alt="Animated wave header for Aman Undirwade" width="100%" />
 </div>
 
 <div align="center">
