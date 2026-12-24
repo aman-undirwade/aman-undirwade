@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: contribution-city
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   refresh:
@@ -53,6 +53,14 @@ jobs:
             echo "Contribution city has not changed."
           else
             git commit -m "chore: refresh live contribution city"
-            git pull --rebase origin main
-            git push
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if git rebase --strategy-option=theirs origin/main && git push origin HEAD:main; then
+                exit 0
+              fi
+              git rebase --abort || true
+              sleep 2
+            done
+            echo "Could not push refreshed profile assets after 3 attempts." >&2
+            exit 1
           fi
