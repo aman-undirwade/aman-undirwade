@@ -34,7 +34,7 @@
 <div align="center">
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/refs/heads/main/assets/cropped-dark.svg">
-  <img alt="GitAscii Profile" src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/refs/heads/main/assets/cropped-dark.svg" width="50%">
+  <img alt="GitAscii Profile" src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/refs/heads/main/assets/cropped-dark.svg" width="30%">
 </picture>
 </div>
 
