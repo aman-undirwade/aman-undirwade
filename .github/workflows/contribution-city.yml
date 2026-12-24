@@ -10,7 +10,7 @@ on:
     paths:
       - "scripts/generate_contribution_city.py"
       - "scripts/generate_ascii_portrait.py"
-      - "assets/aman-portrait-source.webp"
+      - "assets/aman-portrait-ascii.json"
       - ".github/workflows/contribution-city.yml"
       - "README.md"
 
@@ -36,15 +36,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: python scripts/generate_contribution_city.py
-      - name: Install Pillow for ASCII portrait rendering
-        run: python -m pip install --disable-pip-version-check Pillow
-        continue-on-error: true
-      - name: Generate ASCII portrait from GitHub avatar
+      - name: Render ASCII portrait from uploaded photo
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: python scripts/generate_ascii_portrait.py
-        continue-on-error: true
       - name: Commit refreshed SVG
         run: |
           git config user.name "github-actions[bot]"
