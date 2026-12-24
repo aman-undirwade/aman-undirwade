@@ -292,6 +292,7 @@ def build_svg(calendar, year):
 
 
 def update_readme_year_selector(years, cache_version):
+    """Keep a compact year selector and one city image in the README."""
     readme_path = Path("README.md")
     content = readme_path.read_text(encoding="utf-8")
     start_marker = "<!-- contribution-city-years:start -->"
@@ -299,29 +300,36 @@ def update_readme_year_selector(years, cache_version):
     if start_marker not in content or end_marker not in content:
         raise RuntimeError("README contribution-city-years markers are missing")
 
-    blocks = []
+    buttons = []
     for index, year in enumerate(years):
-        is_current = index == 0
-        label = f"{year} · Current year" if is_current else str(year)
-        open_attribute = " open" if is_current else ""
-        image_url = (
-            f"https://raw.githubusercontent.com/{USERNAME}/{USERNAME}/main/"
-            f"assets/city-{year}.svg?v={cache_version}"
+        current = index == 0
+        state = "CURRENT" if current else "VIEW"
+        badge_color = "B6FF4A" if current else "343947"
+        badge = (
+            f"https://img.shields.io/badge/{year}-{state}-{badge_color}"
+            f"?style=flat-square&labelColor=090B10"
         )
-        blocks.append(
-            f'<details{open_attribute}>\n'
-            f'  <summary><strong>{label}</strong></summary>\n'
-            f'  <br />\n'
-            f'  <div align="center">\n'
-            f'    <img src="{image_url}" alt="{html.escape(USERNAME)} {year} GitHub contribution city" width="100%" />\n'
-            f'  </div>\n'
-            f'</details>'
+        target = f"https://github.com/{USERNAME}/{USERNAME}/blob/main/assets/city-{year}.svg"
+        buttons.append(
+            f'<a href="{target}"><img src="{badge}" '
+            f'alt="View {year} contribution city" /></a>'
         )
 
+    image_url = (
+        f"https://raw.githubusercontent.com/{USERNAME}/{USERNAME}/main/"
+        f"assets/city-{years[0]}.svg?v={cache_version}"
+    )
     replacement = (
-        start_marker + "\n" +
-        "\n\n".join(blocks) + "\n" +
-        end_marker
+        start_marker + "\n"
+        '<p align="center">\n'
+        '  <strong>SELECT YEAR</strong>\n'
+        '  &nbsp;·&nbsp;\n'
+        f'  {"\\n  &nbsp;\\n  ".join(buttons)}\n'
+        '</p>\n'
+        '<div align="center">\n'
+        f'  <img src="{image_url}" alt="{html.escape(USERNAME)} {years[0]} GitHub contribution city" width="100%" />\n'
+        '</div>\n'
+        + end_marker
     )
     start = content.index(start_marker)
     end = content.index(end_marker, start) + len(end_marker)
