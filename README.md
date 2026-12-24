@@ -32,7 +32,7 @@
 </p>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/ascii-portrait.svg?v=20261224-linebyline" alt="Aman Undirwade — large animated ASCII portrait and profile terminal" width="100%" />
+  <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/ascii-portrait.svg?v=20261224-hd-clarity" alt="Aman Undirwade — large animated ASCII portrait and profile terminal" width="100%" />
 </div>
 
 ---
