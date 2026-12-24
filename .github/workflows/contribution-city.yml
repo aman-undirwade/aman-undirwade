@@ -10,6 +10,7 @@ on:
     paths:
       - "scripts/generate_contribution_city.py"
       - "scripts/generate_ascii_portrait.py"
+      - "assets/aman-portrait-source.webp"
       - ".github/workflows/contribution-city.yml"
       - "README.md"
 
