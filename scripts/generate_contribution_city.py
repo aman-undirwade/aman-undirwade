@@ -319,16 +319,17 @@ def update_readme_year_selector(years, cache_version):
         f"https://raw.githubusercontent.com/{USERNAME}/{USERNAME}/main/"
         f"assets/city-{years[0]}.svg?v={cache_version}"
     )
+    button_html = "\\n  &nbsp;\\n  ".join(buttons)
     replacement = (
-        start_marker + "\n"
-        '<p align="center">\n'
-        '  <strong>SELECT YEAR</strong>\n'
-        '  &nbsp;·&nbsp;\n'
-        f'  {"\\n  &nbsp;\\n  ".join(buttons)}\n'
-        '</p>\n'
-        '<div align="center">\n'
-        f'  <img src="{image_url}" alt="{html.escape(USERNAME)} {years[0]} GitHub contribution city" width="100%" />\n'
-        '</div>\n'
+        start_marker + "\\n"
+        '<p align="center">\\n'
+        '  <strong>SELECT YEAR</strong>\\n'
+        '  &nbsp;·&nbsp;\\n'
+        f'  {button_html}\\n'
+        '</p>\\n'
+        '<div align="center">\\n'
+        f'  <img src="{image_url}" alt="{html.escape(USERNAME)} {years[0]} GitHub contribution city" width="100%" />\\n'
+        '</div>\\n'
         + end_marker
     )
     start = content.index(start_marker)
