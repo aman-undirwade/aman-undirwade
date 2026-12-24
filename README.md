@@ -98,7 +98,7 @@ My default instinct: understand the system, find the friction, then make the use
 
 <p>
   <strong>DATA / MACHINE LEARNING</strong><br />
-  <img src="https://skillicons.dev/icons?i=python,sklearn" alt="Python and sckit-learn" />
+  <img src="https://skillicons.dev/icons?i=python,sklearn" alt="Python and scikit-learn" />
 </p>
 <p>
   <strong>WEB / APPLICATIONS</strong><br />
@@ -106,7 +106,7 @@ My default instinct: understand the system, find the friction, then make the use
 </p>
 <p>
   <strong>DATA / INFRASTRUCTURE / DELIVERY</strong><br />
-  <img src="https://skillicons.dev/icons?i=postgres,supabase,vercel,gitlhub" alt="PostgreSQL, Supabase, Vercel, Git, GitHub" />
+  <img src="https://skillicons.dev/icons?i=postgres,mongodb,supabase,git,github,vercel" alt="PostgreSQL, MongoDB, Supabase, Git, GitHub, and Vercel" />
 </p>
 
 <details>
@@ -122,7 +122,7 @@ My default instinct: understand the system, find the friction, then make the use
 ## 04 / The activity signal
 
 <div align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=aman-undirwade&title_color=B6FF4A&text_color=CAD0DC&icon_color=8E76FF&bg™=090B10&show_icons=true&include_all_commits=true" alt="GitHub statistics" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=aman-undirwade&show_icons=true&hide_border=true&rank_icon=github&bg_color=090B10&title_color=B6FF4A&text_color=CAD0DC&icon_color=8E76FF&include_all_commits=true" alt="GitHub statistics" />
   <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=aman-undirwade&layout=compact&hide_border=true&bg_color=090B10&title_color=B6FF4A&text_color=CAD0DC&langs_count=8" alt="Most used languages" />
 </div>
 
