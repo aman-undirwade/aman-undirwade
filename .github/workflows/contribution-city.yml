@@ -10,6 +10,7 @@ on:
     paths:
       - "scripts/generate_contribution_city.py"
       - ".github/workflows/contribution-city.yml"
+      - "README.md"
 
 permissions:
   contents: write
