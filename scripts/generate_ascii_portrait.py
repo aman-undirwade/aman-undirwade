@@ -2,19 +2,13 @@
 """Render the uploaded portrait photo as an animated terminal-style ASCII portrait."""
 
 import html
+import json
 import os
 import sys
-from io import BytesIO
 from pathlib import Path
 
-try:
-    from PIL import Image, ImageEnhance, ImageOps
-except ImportError as exc:
-    raise SystemExit("Pillow is required. Install it with: python -m pip install Pillow") from exc
-
 USERNAME = os.environ.get("GITHUB_USERNAME", "aman-undirwade")
-TOKEN = os.environ.get("GITHUB_TOKEN", "")
-SOURCE = Path("assets/aman-portrait-source.webp")
+SOURCE = Path("assets/aman-portrait-ascii.json")
 OUTPUT = Path("assets/ascii-portrait.svg")
 
 WIDTH = 440
@@ -24,56 +18,24 @@ ROWS = 70
 RAMP = "  .,:;irsXA253hMHGS#9B&@"
 
 
-def get_avatar():
-    """Read the user-supplied transparent portrait stored in the repository."""
+def load_ascii_lines():
+    """Read the ASCII image map converted from the portrait uploaded by Aman."""
     if not SOURCE.exists():
-        raise RuntimeError(f"Uploaded portrait source is missing: {SOURCE}")
-    return SOURCE.read_bytes()
+        raise RuntimeError(f"Uploaded portrait character map is missing: {SOURCE}")
+    try:
+        lines = json.loads(SOURCE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise RuntimeError(f"Could not read the uploaded portrait map: {error}") from error
 
+    if not isinstance(lines, list) or len(lines) != ROWS:
+        raise RuntimeError(f"Expected {ROWS} portrait rows; received {len(lines) if isinstance(lines, list) else 'invalid data'}")
 
-def to_ascii(image_bytes):
-    image = Image.open(BytesIO(image_bytes)).convert("RGBA")
-    alpha = image.getchannel("A")
-    bbox = alpha.getbbox()
-    if not bbox:
-        raise RuntimeError("Uploaded portrait is fully transparent")
-    image = image.crop(bbox)
-
-    # Fit the full portrait without cropping. The transparent background remains blank.
-    cell_aspect = 0.68
-    source_aspect = image.width / image.height
-    target_cols = max(1, min(COLS, round(ROWS * source_aspect / cell_aspect)))
-    image.thumbnail((target_cols, ROWS), Image.Resampling.LANCZOS)
-
-    canvas = Image.new("RGBA", (COLS, ROWS), (0, 0, 0, 0))
-    x_offset = (COLS - image.width) // 2
-    y_offset = (ROWS - image.height) // 2
-    canvas.alpha_composite(image, (x_offset, y_offset))
-
-    grayscale = ImageOps.grayscale(canvas.convert("RGB"))
-    grayscale = ImageOps.autocontrast(grayscale, cutoff=1)
-    grayscale = ImageEnhance.Contrast(grayscale).enhance(1.35)
-    pixels = list(grayscale.getdata())
-    masks = list(canvas.getchannel("A").getdata())
-
-    # Transparent pixels stay empty. Darker portrait details use denser glyphs.
-    ramp = " .,:;irsXA253hMHGS#9B&@"
-    ramp_last = len(ramp) - 1
-    lines = []
-    for y in range(ROWS):
-        line = []
-        for x in range(COLS):
-            offset = y * COLS + x
-            opacity = masks[offset] / 255
-            if opacity < 0.10:
-                line.append(" ")
-                continue
-            light = pixels[offset] / 255
-            density = opacity * (0.34 + 0.66 * (1.0 - light))
-            index = max(0, min(ramp_last, round(density * ramp_last)))
-            line.append(ramp[index])
-        lines.append("".join(line))
-    return lines
+    normalized = []
+    for line in lines:
+        if not isinstance(line, str):
+            raise RuntimeError("Portrait character map contains a non-text row")
+        normalized.append(line[:COLS].ljust(COLS))
+    return normalized
 
 def render_svg(lines):
     safe_user = html.escape(USERNAME, quote=True)
@@ -149,12 +111,11 @@ def render_svg(lines):
 
 
 def main():
-    image_bytes = get_avatar()
-    lines = to_ascii(image_bytes)
+    lines = load_ascii_lines()
     svg = render_svg(lines)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(svg, encoding="utf-8")
-    print(f"Generated {OUTPUT} from the uploaded portrait ({COLS} x {ROWS} characters).")
+    print(f"Generated {OUTPUT} from the uploaded portrait map ({COLS} x {ROWS} characters).")
 
 
 if __name__ == "__main__":
