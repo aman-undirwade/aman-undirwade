@@ -31,6 +31,10 @@
   <code>FOUNDER</code> &nbsp;·&nbsp; <code>DATA</code> &nbsp;·&nbsp; <code>SYSTEMS</code> &nbsp;·&nbsp; <code>PRODUCT</code>
 </p>
 
+<div align="center">
+  <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/ascii-portrait.svg?v=20261224" alt="Aman Undirwade — animated ASCII portrait in a terminal window" width="440" />
+</div>
+
 ---
 
 ## 00 / The premise
