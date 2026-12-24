@@ -39,76 +39,116 @@ def load_ascii_lines():
 
 def render_svg(lines):
     safe_user = html.escape(USERNAME, quote=True)
-    title = f"{safe_user}@github: ~$ ./portrait.sh"
-    whoami = "Aman Undirwade"
+    width, height = 1000, 700
+    # The uploaded ASCII map contains generous transparent/blank side margins.
+    # Crop those once so the portrait occupies a much larger, clearer area.
+    active_columns = [
+        index
+        for line in lines
+        for index, character in enumerate(line)
+        if character != " "
+    ]
+    if not active_columns:
+        raise RuntimeError("The uploaded ASCII portrait map contains no visible characters")
+    left = max(0, min(active_columns) - 2)
+    right = min(len(lines[0]), max(active_columns) + 3)
+    portrait_lines = [line[left:right].ljust(right - left) for line in lines]
+
     accent = "#B6FF4A"
-    text_color = "#D9FF91"
-    muted = "#7C8795"
-    border = "#263B2A"
-    art_x = 20
-    art_top = 55
-    art_width = 400
-    row_height = 4.55
-    font_size = 5.1
-    row_duration = 0.25
-    stagger = 0.035
+    pale = "#D9FF91"
+    violet = "#8E76FF"
+    muted = "#84908A"
+    white = "#E8F0E5"
+
+    # A wide editorial terminal card: portrait on the left, readable profile
+    # details on the right, and a large outlined name along the bottom.
+    art_x = 38
+    art_top = 104
+    art_width = 450
+    row_height = 5.75
+    font_size = 6.35
+    row_duration = 0.13
+    row_stagger = 0.048
 
     parts = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title description">',
-        f'<title id="title">{safe_user} ASCII portrait</title>',
-        '<desc id="description">A terminal-style animated ASCII rendering of the portrait photo supplied by Aman Undirwade, in electric lime on a charcoal background.</desc>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title description">',
+        f'<title id="title">{safe_user} — animated ASCII portrait</title>',
+        '<desc id="description">A large, clear ASCII portrait derived from the uploaded photograph, revealed one line at a time in electric lime and violet inside a terminal-style profile panel.</desc>',
         '<defs>',
-        '<linearGradient id="terminal-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090D0B"/><stop offset="1" stop-color="#050807"/></linearGradient>',
-        '<linearGradient id="terminal-glow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B6FF4A" stop-opacity=".08"/><stop offset=".52" stop-color="#B6FF4A" stop-opacity="0"/><stop offset="1" stop-color="#8E76FF" stop-opacity=".08"/></linearGradient>',
+        '<linearGradient id="panel-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A0E0C"/><stop offset=".58" stop-color="#080B0A"/><stop offset="1" stop-color="#101018"/></linearGradient>',
+        '<linearGradient id="panel-border" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B6FF4A"/><stop offset=".5" stop-color="#263B2A"/><stop offset="1" stop-color="#8E76FF"/></linearGradient>',
+        '<linearGradient id="portrait-gradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B6FF4A"/><stop offset=".42" stop-color="#D9FF91"/><stop offset=".76" stop-color="#A7D77A"/><stop offset="1" stop-color="#8E76FF"/></linearGradient>',
+        '<linearGradient id="name-gradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B6FF4A"/><stop offset=".5" stop-color="#D9FF91"/><stop offset="1" stop-color="#8E76FF"/></linearGradient>',
         '</defs>',
         '<style>',
         '.cursor { animation:blink 1s steps(2,start) infinite; }',
         '@keyframes blink { to { opacity:0; } }',
         '@media (prefers-reduced-motion: reduce) { .cursor { animation:none; } }',
         '</style>',
-        '<rect x="1" y="1" width="438" height="428" rx="13" fill="url(#terminal-bg)" stroke="#263B2A" stroke-width="1.5"/>',
-        '<rect x="2" y="2" width="436" height="426" rx="12" fill="url(#terminal-glow)"/>',
-        '<path d="M2 42H438" stroke="#263B2A" stroke-width="1"/>',
-        '<circle cx="20" cy="22" r="5" fill="#FF5F56"/>',
-        '<circle cx="38" cy="22" r="5" fill="#FFBD2E"/>',
-        '<circle cx="56" cy="22" r="5" fill="#27C93F"/>',
-        f'<text x="220" y="26" text-anchor="middle" fill="{muted}" font-family="monospace" font-size="11">{html.escape(title)}</text>',
-        f'<text x="418" y="26" text-anchor="end" fill="{accent}" font-family="monospace" font-size="8" letter-spacing="1">ASCII / 001</text>',
-        '<g opacity=".18"><path d="M14 48H426M14 379H426" stroke="#B6FF4A" stroke-width=".5"/></g>',
+        f'<rect x="1.5" y="1.5" width="{width-3}" height="{height-3}" rx="18" fill="url(#panel-bg)" stroke="url(#panel-border)" stroke-width="2"/>',
+        '<path d="M2 54H998" stroke="#263B2A" stroke-width="1"/>',
+        '<circle cx="28" cy="28" r="6" fill="#FF5F56"/>',
+        '<circle cx="49" cy="28" r="6" fill="#FFBD2E"/>',
+        '<circle cx="70" cy="28" r="6" fill="#27C93F"/>',
+        f'<text x="96" y="33" fill="{muted}" font-family="monospace" font-size="15">{safe_user}@github:~$ ./portrait.sh</text>',
+        f'<text x="970" y="32" text-anchor="end" fill="{accent}" font-family="monospace" font-size="12" letter-spacing="2">ASCII / PROFILE 001</text>',
+        # Portrait frame and a faint grid behind the character rendering.
+        '<rect x="22" y="70" width="484" height="472" rx="12" fill="#070A08" stroke="#263B2A" stroke-width="1.2"/>',
+        '<path d="M34 84H494M34 528H494" stroke="#263B2A" stroke-width=".7" opacity=".75"/>',
+        '<text x="38" y="99" fill="#7C8795" font-family="monospace" font-size="9" letter-spacing="1.5">VISUAL ID / UPLOADED PORTRAIT</text>',
     ]
 
-    for row_index, line in enumerate(lines):
+    for row_index, line in enumerate(portrait_lines):
         y = art_top + row_index * row_height
-        delay = row_index * stagger
+        delay = row_index * row_stagger
         safe_line = html.escape(line, quote=False)
-        clip_id = f"portrait-row-{row_index}"
+        clip_id = f"portrait-line-{row_index}"
         parts.append(
-            f'<clipPath id="{clip_id}"><rect x="{art_x}" y="{y - 4.4:.2f}" '
-            f'width="0" height="{row_height + .5:.2f}">'
+            f'<clipPath id="{clip_id}"><rect x="{art_x}" y="{y - 5.0:.2f}" '
+            f'width="0" height="{row_height + .4:.2f}">'
             f'<animate attributeName="width" from="0" to="{art_width}" '
-            f'begin="{delay:.3f}s" dur="{row_duration:.2f}s" fill="freeze"/>'
+            f'begin="{delay:.3f}s" dur="{row_duration:.3f}s" fill="freeze"/>'
             f'</rect></clipPath>'
         )
         parts.append(
             f'<g clip-path="url(#{clip_id})">'
             f'<text xml:space="preserve" x="{art_x}" y="{y:.2f}" '
-            f'fill="{text_color}" font-family="monospace" font-size="{font_size}" '
+            f'fill="url(#portrait-gradient)" font-family="monospace" '
+            f'font-size="{font_size}" font-weight="600" '
             f'textLength="{art_width}" lengthAdjust="spacingAndGlyphs">{safe_line}</text>'
             f'</g>'
         )
 
-    footer_y = 400
+    # Profile readout: only established, non-sensitive profile details.
+    x_label, x_value = 558, 692
     parts.extend([
-        f'<path d="M2 {footer_y - 14}H438" stroke="{border}" stroke-width="1"/>',
-        f'<text x="20" y="{footer_y + 5}" fill="{muted}" font-family="monospace" font-size="10">{safe_user}@github:~$ whoami</text>',
-        f'<text x="205" y="{footer_y + 5}" fill="{accent}" font-family="monospace" font-size="10">{html.escape(whoami)}</text>',
-        f'<rect class="cursor" x="305" y="{footer_y - 5}" width="6" height="11" fill="{accent}"/>',
-        f'<text x="420" y="419" text-anchor="end" fill="{muted}" font-family="monospace" font-size="7" letter-spacing="1">UPLOADED PORTRAIT / ASCII RENDER</text>',
+        f'<text x="{x_label}" y="111" fill="#8E76FF" font-family="monospace" font-size="20" font-weight="700">{safe_user}@github</text>',
+        '<path d="M558 126H964" stroke="#343947" stroke-width="1"/>',
+        f'<text x="{x_label}" y="170" fill="{accent}" font-family="monospace" font-size="19" font-weight="700">Name:</text>',
+        f'<text x="{x_value}" y="170" fill="{white}" font-family="monospace" font-size="19">Aman Undirwade</text>',
+        f'<text x="{x_label}" y="213" fill="{violet}" font-family="monospace" font-size="19" font-weight="700">Building:</text>',
+        f'<text x="{x_value}" y="213" fill="{white}" font-family="monospace" font-size="19">Mantis Predict</text>',
+        f'<text x="{x_label}" y="256" fill="{accent}" font-family="monospace" font-size="19" font-weight="700">Focus:</text>',
+        f'<text x="{x_value}" y="256" fill="{white}" font-family="monospace" font-size="18">Business transformation</text>',
+        f'<text x="{x_label}" y="299" fill="{violet}" font-family="monospace" font-size="19" font-weight="700">Explore:</text>',
+        f'<text x="{x_value}" y="299" fill="{white}" font-family="monospace" font-size="18">Data · AI/ML · Automation</text>',
+        f'<text x="{x_label}" y="367" fill="#8E76FF" font-family="monospace" font-size="18" font-weight="700">Contact</text>',
+        '<path d="M640 361H964" stroke="#343947" stroke-width="1"/>',
+        f'<text x="{x_label}" y="411" fill="{accent}" font-family="monospace" font-size="18" font-weight="700">Website:</text>',
+        f'<text x="{x_value}" y="411" fill="{white}" font-family="monospace" font-size="17">mantispredict.com</text>',
+        f'<text x="{x_label}" y="454" fill="{violet}" font-family="monospace" font-size="18" font-weight="700">GitHub:</text>',
+        f'<text x="{x_value}" y="454" fill="{white}" font-family="monospace" font-size="17">github.com/aman-undirwade</text>',
+        f'<text x="{x_label}" y="497" fill="{accent}" font-family="monospace" font-size="18" font-weight="700">LinkedIn:</text>',
+        f'<text x="{x_value}" y="497" fill="{white}" font-family="monospace" font-size="17">linkedin.com/in/aman-undirwade</text>',
+        '<path d="M24 566H976" stroke="#3A4142" stroke-width="1" stroke-dasharray="2 6"/>',
+        '<text x="500" y="652" text-anchor="middle" fill="none" stroke="url(#name-gradient)" stroke-width="1.35" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" font-size="72" font-weight="800" letter-spacing="4" textLength="875" lengthAdjust="spacingAndGlyphs">AMAN UNDIRWADE</text>',
+        f'<text x="500" y="682" text-anchor="middle" fill="{muted}" font-family="monospace" font-size="10" letter-spacing="3">BUSINESS  ×  DATA  ×  TECHNOLOGY</text>',
+        f'<text x="38" y="682" fill="{accent}" font-family="monospace" font-size="10">@{safe_user}</text>',
+        f'<rect class="cursor" x="954" y="669" width="7" height="14" fill="{accent}"/>',
         '</svg>',
     ])
     return "\n".join(parts) + "\n"
-
 
 def main():
     lines = load_ascii_lines()
