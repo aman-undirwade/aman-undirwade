@@ -9,6 +9,7 @@
 </div>
 
 <div align="center">
+<!-- contribution-city-years:start -->
   <p align="center">
     <strong>SELECT YEAR</strong>
     &nbsp;·&nbsp;
@@ -20,6 +21,7 @@
   </p>
   <img src="https://raw.githubusercontent.com/aman-undirwade/aman-undirwade/main/assets/city-2026.svg?v=20261220" alt="aman-undirwade 2026 GitHub contribution city" width="100%" />
 </div>
+<!-- contribution-city-years:end -->
 
 <div align="center">
   <a href="https://mantispredict.com"><img src="https://img.shields.io/badge/BUILDING-MANTIS%20PREDICT-B6FF4A?style=flat-square&labelColor=090B10&color=B6FF4A" alt="Building Mantis Predict" /></a>
