@@ -52,7 +52,35 @@ def render_svg(lines):
         raise RuntimeError("The uploaded ASCII portrait map contains no visible characters")
     left = max(0, min(active_columns) - 2)
     right = min(len(lines[0]), max(active_columns) + 3)
-    portrait_lines = [line[left:right].ljust(right - left) for line in lines]
+    cropped_lines = [line[left:right].ljust(right - left) for line in lines]
+
+    # Upsample the source character map with bilinear interpolation. The original
+    # uploaded map has only 50 active columns; rendering those directly stretches
+    # each glyph and makes facial features look blocky. A denser 3x-by-2x grid
+    # produces smaller, smoother glyphs while retaining the source's tonal detail.
+    ramp_index = {character: index for index, character in enumerate(RAMP)}
+    ramp_max = len(RAMP) - 1
+    source_h = len(cropped_lines)
+    source_w = len(cropped_lines[0])
+    target_w = source_w * 3
+    target_h = source_h * 2
+    source_values = [[ramp_index.get(character, 0) for character in line] for line in cropped_lines]
+
+    def sample(x, y):
+        x0, y0 = int(x), int(y)
+        x1, y1 = min(source_w - 1, x0 + 1), min(source_h - 1, y0 + 1)
+        dx, dy = x - x0, y - y0
+        top = source_values[y0][x0] * (1 - dx) + source_values[y0][x1] * dx
+        bottom = source_values[y1][x0] * (1 - dx) + source_values[y1][x1] * dx
+        return round(top * (1 - dy) + bottom * dy)
+
+    portrait_lines = []
+    for y in range(target_h):
+        source_y = y * (source_h - 1) / max(1, target_h - 1)
+        portrait_lines.append("".join(
+            RAMP[max(0, min(ramp_max, sample(x * (source_w - 1) / max(1, target_w - 1), source_y)))]
+            for x in range(target_w)
+        ))
 
     accent = "#B6FF4A"
     pale = "#D9FF91"
@@ -63,12 +91,12 @@ def render_svg(lines):
     # A wide editorial terminal card: portrait on the left, readable profile
     # details on the right, and a large outlined name along the bottom.
     art_x = 38
-    art_top = 104
+    art_top = 100
     art_width = 450
-    row_height = 5.75
-    font_size = 6.35
-    row_duration = 0.13
-    row_stagger = 0.048
+    row_height = 3.05
+    font_size = 4.0
+    row_duration = 0.08
+    row_stagger = 0.022
 
     parts = [
         '<?xml version="1.0" encoding="UTF-8"?>',
